@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Medicine Master">
-  <meta name="theme-color" content="#f2f6f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#eceef3" media="(prefers-color-scheme: light)">
   <meta name="format-detection" content="telephone=no">
   <title>Medicine Master Studio — 671 Medicines &amp; 356 Contents</title>
   <meta name="robots" content="noindex">
@@ -1872,7 +1872,183 @@
     .photo-full.hidden { display: none; }
     .photo-full img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 10px; touch-action: pinch-zoom; }
     .photo-full button { min-height: 46px; padding: 0 1.6rem; }
+      /* ==========================================================================
+       V26: CAPSULE LOOK. Cobalt + coral on foil grey; the two-part capsule is the mark
+       ========================================================================== */
+    :root {
+      --bg: #eceef3; --surface: #ffffff; --surface-alt: #f4f5f9; --surface-hover: #e9ebf3;
+      --border: #cfd3e0; --border-light: #e2e5ee; --text: #15172b; --text-muted: #3f4359; --text-light: #63687f;
+      --primary: #2a3ccf; --primary-hover: #1f2ea8; --primary-soft: #e6e9fd; --primary-border: #a9b3f3;
+      --indigo: #2a3ccf; --indigo-soft: #eef0fd; --indigo-border: #c8cff8;
+      --hero: #2a3ccf; --hero-2: #2a3ccf; --sun: #ff6a4d; --sun-ink: #33100a; --on-primary: #ffffff;
+      --shadow-sm: none;
+    }
+    :root.dark {
+      --bg: #0e1020; --surface: #191c31; --surface-alt: #22263f; --surface-hover: #2a2f4d;
+      --border: #3a4063; --border-light: #2a2f4a; --text: #f1f2fa; --text-muted: #c6cae0; --text-light: #9ba1c0;
+      --primary: #a3afff; --primary-hover: #8896ff; --primary-soft: #2a3160; --primary-border: #4d5aa8;
+      --indigo: #b4beff; --indigo-soft: #232849; --indigo-border: #3d4680;
+      --hero: #2433ad; --hero-2: #2433ad; --on-primary: #10132b;
+    }
+    body, button, input, select, textarea { font-family: 'Anek Gujarati', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Gujarati', sans-serif; }
+    body { background: var(--bg); }
+    .pick, .voice-select, .voice-bar-select { font-family: inherit; }
+    :root.dark .btn-download-green, :root.dark .btn-search, :root.dark .tab-btn.active { color: var(--on-primary); }
+
+    /* Header */
+    .brand-icon { background: none; border-radius: 0; width: 40px; height: 20px; overflow: visible; }
+    .brand-icon .i { display: none; }
+    .brand-icon::before { content: ''; width: 40px; height: 20px; border-radius: 99px; background: linear-gradient(90deg, var(--sun) 50%, var(--primary) 50%); transform: rotate(-35deg); }
+    .brand-title { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.015em; line-height: 1.15; }
+    .brand-sub { font-size: 0.86rem; font-weight: 500; }
+    .header-actions .btn-download-green, .btn-icon { border: 0; border-radius: 50%; background: var(--surface); color: var(--text); }
+
+    .card { border-radius: 22px; }
+    .pick, .search-input, .voice-select, .voice-bar-select { border-radius: 14px; font-weight: 600; }
+    .search-input:focus, .pick:focus { border-color: var(--primary); outline: 2px solid var(--primary); outline-offset: -1px; }
+    .field-label { font-weight: 600; color: var(--text-light); }
+    .badge { border: 0; background: var(--surface-alt); color: var(--text-muted); font-weight: 600; border-radius: 8px; }
+    .btn-copy, .btn-speak-content-sm, .btn-copy-med-sm, .btn-bookmark, .btn-rec-play { border: 0; border-radius: 12px; background: var(--surface-alt); color: var(--text); font-weight: 600; }
+    .btn-copy.danger { color: var(--danger); }
+    .btn-search { background: var(--primary); border-radius: 14px; font-weight: 700; }
+    .btn-search:hover { background: var(--primary-hover); }
+    .btn-show-all, .btn-add-box { border: 0; border-radius: 14px; background: var(--surface-alt); color: var(--text); font-weight: 600; }
+    .btn-more { border: 0; border-radius: 14px; }
+
+    /* Practice: the capsule is the button; its two halves part when pressed */
+    .hero { background: var(--hero); padding: 1.15rem; }
+    .hero .field-label, .hero .btn-reset, .hero .status-left { color: #d3d9ff; }
+    .hero .progress-count { color: #fff; font-weight: 700; font-size: 1rem; }
+    .hero .pick { background-color: rgba(8, 14, 74, 0.32); border: 0; }
+    .hero .pick option { color: #15172b; }
+    .hero .btn-reset { font-weight: 600; }
+    /* blister strip: ten pockets, filled as medicines are heard */
+    .hero .progress-track {
+      height: 22px; margin-top: 1.05rem; border-radius: 0; background: rgba(8, 14, 74, 0.4);
+      -webkit-mask: radial-gradient(circle 9px at center, #000 96%, transparent) 0 0 / 10% 100% repeat-x;
+      mask: radial-gradient(circle 9px at center, #000 96%, transparent) 0 0 / 10% 100% repeat-x;
+    }
+    .hero #progressFill { border-radius: 0; background: #fff; }
+    .hero .practice-center { padding: 1.7rem 0 0.3rem; }
+    .hero .btn-play-main {
+      width: min(100%, 292px); max-width: none; height: 104px; border-radius: 0; background: none; box-shadow: none;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-inline: auto; padding: 0; color: var(--sun-ink);
+    }
+    .hero .btn-play-main > span { display: grid; place-items: center; height: 100%; transition: transform 0.18s ease; }
+    .cap-a { background: var(--sun); border-radius: 99px 0 0 99px; font-size: 2.3rem; padding-left: 0.5rem; }
+    .cap-b { background: #fff; border-radius: 0 99px 99px 0; color: #1f2ea8; font-size: 1.32rem; font-weight: 800; padding-right: 0.7rem; }
+    .hero .btn-play-main:active .cap-a, .hero:has(.dot.speaking) .cap-a { transform: translateX(-7px); }
+    .hero .btn-play-main:active .cap-b, .hero:has(.dot.speaking) .cap-b { transform: translateX(7px); }
+    .hero:has(.dot.speaking) .btn-play-main { animation: none; }
+    .hero:has(.dot.speaking) .cap-a .i { animation: talk 0.7s ease-in-out infinite alternate; }
+    @keyframes talk { from { transform: scale(0.92); } to { transform: scale(1.12); } }
+    .hero-cta { display: none; }
+    .hero .btn-play-main:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 99px; }
+    .hero .status-bar { padding-top: 1.1rem; }
+    .hero .dot { background: var(--sun); }
+
+    .masked-box { border: 0; background: none; padding: 0.4rem 0 0.2rem; }
+    .masked-tag { display: none; }
+    .med-title { color: var(--text); font-weight: 800; }
+    .med-use { font-weight: 600; }
+    .med-content-block { background: var(--surface-alt); border-radius: 14px; }
+    .btn-sec { border: 0; border-radius: 14px; background: var(--surface-alt); font-weight: 700; }
+    .btn-reveal:not(:disabled) { background: var(--primary); color: var(--on-primary); }
+    #skipBtn { background: var(--primary-soft); color: var(--primary); }
+    .speed-btn { border: 0; background: var(--surface-alt); border-radius: 12px; }
+    .speed-btn.active { background: var(--primary); color: var(--on-primary); }
+    .checkbox-row input { accent-color: var(--primary); }
+    details.human-recorder-card { border: 0; border-radius: 14px; }
+
+    /* Lists: one shelf, thin lines between items */
+    #medList, #contentListContainer { display: block; background: var(--surface); border-radius: 22px; overflow: hidden; }
+    #medList .btn-more, #contentListContainer .btn-more { margin: 0.8rem; width: calc(100% - 1.6rem); }
+    .med-row, .content-item, .med-row:last-child, .content-item:last-child { background: none; border-radius: 0; box-shadow: none; padding: 0.15rem 1rem; border: 0; }
+    .med-row + .med-row, .content-item + .content-item { border-top: 1px solid var(--border-light); }
+    .content-item, .content-item:last-child { padding: 0.95rem 1rem; }
+    .med-row.open { background: var(--surface-alt); box-shadow: none; border-radius: 0; }
+    .med-line { align-items: flex-start; }
+    .med-head { position: relative; padding: 0.8rem 0 0.8rem 2.35rem; }
+    /* the capsule beside each name carries the category colour; its name shows when opened */
+    .med-cat { position: absolute; left: 0; top: 1.14rem; width: 26px; height: 13px; border-radius: 99px; overflow: hidden; text-indent: 60px; white-space: nowrap;
+      background: linear-gradient(90deg, var(--c) 50%, transparent 50%); box-shadow: inset 0 0 0 2px var(--c); transform: rotate(-35deg); }
+    .med-cat::before { display: none; }
+    .med-name { font-size: 1.14rem; font-weight: 700; letter-spacing: -0.005em; line-height: 1.25; }
+    .med-sub { font-size: 0.9rem; font-weight: 500; color: var(--text-light); line-height: 1.35; margin-top: 0.1rem; }
+    .med-main-use { font-size: 0.98rem; font-weight: 500; line-height: 1.4; color: var(--text-muted); }
+    .med-row:not(.open) .med-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .med-row:not(.open) .med-main-use { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .btn-speak-round { width: 46px; height: 46px; margin-top: 0.75rem; background: var(--primary-soft); color: var(--primary); }
+    .med-meta .badge:first-child { display: inline-block; }
+    .med-meta .badge { background: var(--surface); }
+    .med-row .med-content-block, .med-row .btn-speak-content-sm, .med-row .btn-copy-med-sm, .med-row .btn-bookmark, .med-row .btn-rec-play, .med-row .btn-copy { background: var(--surface); }
+    .med-photo { border: 0; margin-top: 0.2rem; }
+    .badge.mine { background: var(--sun); color: var(--sun-ink); }
+    .btn-add-med { border-radius: 99px; background: var(--primary); color: var(--on-primary); font-weight: 700; padding: 0 1.2rem 0 0.95rem; }
+    .content-title { font-weight: 700; font-size: 1.05rem; }
+    .content-num { color: var(--text-light); font-weight: 500; margin-right: 0.35rem; }
+    .content-item .med-use { font-weight: 500; color: var(--text-muted); }
+    .btn-see-brands { background: var(--primary-soft); color: var(--primary); border-radius: 99px; font-weight: 600; }
+    #contentStatusText { color: var(--text-muted) !important; font-weight: 600 !important; }
+    .sync-note { font-weight: 500; color: var(--text-muted); }
+    .sync-note::before { background: #1f9d63; }
+    .sync-note.bad::before { background: var(--danger); }
+
+    /* PDF list */
+    .pdf-section-card { border-radius: 22px; }
+    .pdf-section-header { background: var(--surface); padding-block: 1.1rem 0.6rem; }
+    .pdf-section-title { color: var(--text); font-size: 1.2rem; font-weight: 800; line-height: 1.25; }
+    .pdf-section-header .badge { background: var(--primary-soft); color: var(--primary); }
+    .pdf-content-line { background: none; padding: 0; color: var(--text-light); font-weight: 500; }
+
+    /* Forms and dialogs */
+    .modal-card { border: 0; border-radius: 22px; }
+    .modal-backdrop { background: rgba(10, 12, 36, 0.6); }
+    .form-modal label { font-weight: 600; }
+    .form-modal h2 { font-weight: 800; font-size: 1.4rem; }
+    .btn-speak-round, .btn-icon, .btn-add-med, .btn-search, .btn-sec, .btn-copy { transition: background-color 0.15s, transform 0.1s; }
+    .btn-speak-round:active, .btn-icon:active, .btn-add-med:active, .btn-search:active, .btn-sec:active, .btn-copy:active { transform: scale(0.96); }
+
+    @media screen and (max-width: 640px) {
+      .header-top { padding: 0.85rem 1rem 0.5rem; }
+      .brand { gap: 0.7rem; }
+      .brand-icon { width: 40px; height: 20px; }
+      .brand-title { font-size: 1.2rem; }
+      .hero, #view-content > .card:first-child, .pdf-controls-no-print { border-radius: 22px; }
+      .med-title { font-size: 1.85rem; }
+
+      /* Tabs: a bar along the bottom edge, the chosen one in a capsule */
+      .tab-bar-wrap { left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); background: var(--surface); border-radius: 0; box-shadow: 0 -1px 0 var(--border-light); }
+      .tab-bar-wrap::before { display: none; }
+      .tab-bar { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0.4rem 0.4rem 0.35rem; }
+      .tab-btn, .tab-btn.active, :root.dark .tab-btn.active { background: none; color: var(--text-light); font-size: 0.82rem; font-weight: 600; min-height: 54px; gap: 0.1rem; }
+      .tab-btn.active, :root.dark .tab-btn.active { color: var(--primary); font-weight: 700; }
+      .tab-ico { display: grid; place-items: center; width: 58px; height: 30px; border-radius: 99px; transition: background-color 0.18s; }
+      .tab-btn.active .tab-ico { background: var(--primary); color: var(--on-primary); }
+      body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+      #view-audio > .card > .secondary-actions { bottom: calc(68px + env(safe-area-inset-bottom)); }
+      .to-top { bottom: calc(80px + env(safe-area-inset-bottom)); }
+      .to-top { border: 0; background: var(--text); color: var(--bg); box-shadow: none; }
+      .toast { border-radius: 14px; }
+      .med-more .med-actions-col button { font-size: 0.82rem !important; }
+      .revealed-header > div:last-child button { font-size: 0.9rem !important; }
+      .badge, .field-label { font-size: 0.84rem !important; }
+    }
+    .med-row:not(.open) .med-main-use { -webkit-line-clamp: 3; }
+    .i { vertical-align: -0.28em; }
+    @media screen and (max-width: 640px) {
+      .pdf-controls-no-print > div:first-child { flex-wrap: nowrap !important; }
+      .pdf-controls-no-print > div:first-child > div:last-child { width: auto; }
+    }
+    .practice-card { display: flex; flex-direction: column; }
+    .practice-card > .checkbox-row { order: 3; margin-top: 0.4rem; }
+    .pdf-med-name { font-weight: 700; }
+    .pdf-med-name .badge { margin-left: 0 !important; margin-top: 0.15rem; display: table; }
+    .pdf-use-line { font-weight: 500; }
+    .pick, .voice-select, .voice-bar-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a90ad' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
   </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400..800&display=swap" media="print" onload="this.media='all'">
 </head>
 <body class="auto-theme">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol><symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 9V3M7.5 15h9"/></symbol><symbol id="i-pill" viewBox="0 0 24 24"><rect x="1.8" y="8" width="20.4" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m9.2 9.2 5.6 5.6"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.500l6.300-.8z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.500 6.500 0 0 0 10 10z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3"/><path d="M7 14h10v7H7z"/></symbol></defs></svg>
@@ -1960,7 +2136,7 @@
         <!-- Main Play & Self-Test Controls -->
         <div class="practice-center">
           <button id="playRandomBtn" type="button" aria-label="Play Random Medicine" class="btn-play-main">
-            <svg class="i" aria-hidden="true"><use href="#i-volume"/></svg>
+            <span class="cap-a"><svg class="i" aria-hidden="true"><use href="#i-volume"/></svg></span><span class="cap-b">સાંભળો</span>
           </button>
           <div class="hero-cta">દવા સાંભળો</div>
       <!-- Audio Status & Test Sound Strip -->
@@ -2444,8 +2620,9 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_LAST) || 'null');
         if (!saved || !SHEET_KEY || saved.key !== SHEET_KEY) return [];
         const list = saved.meds.map(raw => ({ ...cleanCustomMed(raw), orig: String(raw.orig || '') })).filter(m => m.name);
-        savedVersion = String(saved.version || '');
         photoIds = saved.photos || null;
+        // a list saved before photos existed is fetched again in full
+        savedVersion = photoIds ? String(saved.version || '') : '';
         return list;
       } catch (e) { return []; }
     }

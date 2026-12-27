@@ -2046,6 +2046,13 @@
     .pdf-med-name .badge { margin-left: 0 !important; margin-top: 0.15rem; display: table; }
     .pdf-use-line { font-weight: 500; }
     .pick, .voice-select, .voice-bar-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a90ad' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+    /* number beside each medicine (the category name stays for screen readers) */
+    .med-head { padding-left: 3.05rem; }
+    .med-no { position: absolute; left: 0; top: 0.82rem; min-width: 38px; height: 27px; padding: 0 0.3rem; border-radius: 9px; text-align: center;
+      font-size: 0.95rem; font-weight: 700; line-height: 28px; font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface-alt);
+      background: color-mix(in srgb, var(--c) 16%, var(--surface)); color: color-mix(in srgb, var(--c) 60%, var(--text)); }
+    .med-cat { left: 0; top: 0; width: 1px; height: 1px; background: none; box-shadow: none; transform: none; clip-path: inset(50%); }
+    .med-meta .badge:nth-child(2) { display: none; } /* the old list position */
   </style>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400..800&display=swap" media="print" onload="this.media='all'">
@@ -4861,6 +4868,7 @@
         return;
       }
 
+      filtered.forEach((m, i) => { m.pos = i + 1; });
       renderInChunks(medList, filtered, med => {
         const hasHuman = hasHumanClip(med.name);
         const fuzzyBadge = q && med.matchScore < 85 ? '<span class="match-badge">Spelling Match</span>' : '';
@@ -4869,7 +4877,8 @@
         row.innerHTML = `
           <div class="med-line">
             <button type="button" class="med-head" aria-expanded="false">
-              <span class="med-cat" style="--c:${CAT_COLOR[med.cat] || '#64748b'}">${med.cat}</span>
+              <span class="med-no" style="--c:${CAT_COLOR[med.cat] || '#64748b'}">${med.pos}</span>
+              <span class="med-cat">${med.cat}</span>
               <span class="med-name">${med.name}${bookmarkedMeds.has(med.name) ? ' <span class="row-star"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span>' : ''}${hasHuman ? ' <span class="row-star"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span>' : ''}</span>
               ${fuzzyBadge}
               <span class="med-sub">${med.content}</span>

@@ -2053,6 +2053,17 @@
       background: color-mix(in srgb, var(--c) 16%, var(--surface)); color: color-mix(in srgb, var(--c) 60%, var(--text)); }
     .med-cat { left: 0; top: 0; width: 1px; height: 1px; background: none; box-shadow: none; transform: none; clip-path: inset(50%); }
     .med-meta .badge:nth-child(2) { display: none; } /* the old list position */
+    /* clear button inside each search box, shown only when something is typed */
+    .clear-wrap { position: relative; flex: 1 1 220px; min-width: 0; }
+    .clear-wrap .search-input { width: 100% !important; min-width: 0 !important; }
+    .clear-wrap .search-input, .input-field-wrap .search-input { padding-right: 3.2rem !important; }
+    .search-input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+    .btn-clear { position: absolute; right: 4px; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 700; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+    .btn-clear::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--surface-hover); z-index: 0; }
+    .btn-clear { isolation: isolate; }
+    .btn-clear::before { z-index: -1; }
+    .search-input:placeholder-shown + .btn-clear { display: none; }
+    @media screen and (max-width: 640px) { .clear-wrap { flex-basis: 100%; } }
   </style>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@400..800&display=swap" media="print" onload="this.media='all'">
@@ -2340,7 +2351,7 @@
             </div>
             <button id="addMedBtn" type="button" class="btn-add-med"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg> Add New</button>
             <div class="dir-search-wrap">
-              <input id="dirSearchInput" type="search" class="search-input" style="width:100%;" placeholder="દવા, content કે ઉપયોગ શોધો" autocomplete="off">
+              <div class="clear-wrap"><input id="dirSearchInput" type="search" class="search-input" style="width:100%;" placeholder="દવા, content કે ઉપયોગ શોધો" autocomplete="off"><button type="button" class="btn-clear" aria-label="Clear search">✕</button></div>
               <div id="dirSuggestions" class="suggestions-dropdown hidden"></div>
             </div>
           </div>
@@ -2381,7 +2392,7 @@
         </div>
 
         <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
-          <input id="pdfSearchInput" type="search" class="search-input" style="flex:1; min-width:220px; padding:0.65rem 0.9rem;" placeholder="PDF લિસ્ટમાં શોધો" autocomplete="off">
+          <div class="clear-wrap"><input id="pdfSearchInput" type="search" class="search-input" style="flex:1; min-width:220px; padding:0.65rem 0.9rem;" placeholder="PDF લિસ્ટમાં શોધો" autocomplete="off"><button type="button" class="btn-clear" aria-label="Clear search">✕</button></div>
           <select id="pdfSectionFilter" class="voice-select" style="width:auto; margin-top:0; min-width:240px;">
             <option value="all">All 10 Sections (Complete)</option>
             <option value="general">1. Tablets &amp; Capsules (A to Z)</option>
@@ -2426,21 +2437,21 @@
   <div id="medFormModal" class="modal-backdrop form-modal hidden" role="dialog" aria-modal="true" aria-labelledby="medFormTitle">
     <form id="medForm" class="modal-card" novalidate>
       <h2 id="medFormTitle">Add New Medicine</h2>
-      <label for="mfName">દવાનું નામ</label>
-      <input id="mfName" class="search-input" maxlength="120" autocomplete="off" autocapitalize="words" placeholder="દા.ત. Telma 40">
+      <label for="mfName">Medicine Name</label>
+      <input id="mfName" class="search-input" maxlength="120" autocomplete="off" autocapitalize="words" placeholder="e.g. Telma 40">
       <label for="mfContent">Content</label>
-      <input id="mfContent" class="search-input" maxlength="400" autocomplete="off" placeholder="દા.ત. Telmisartan 40 mg">
-      <small>એકથી વધુ હોય તો + થી અલગ કરો</small>
-      <label for="mfUse">ઉપયોગ (ગુજરાતીમાં)</label>
-      <textarea id="mfUse" class="search-input" rows="3" maxlength="600" placeholder="આ દવા શેના માટે વપરાય છે?"></textarea>
+      <input id="mfContent" class="search-input" maxlength="400" autocomplete="off" placeholder="e.g. Telmisartan 40 mg">
+      <small>For more than one, separate with +</small>
+      <label for="mfUse">Use (in Gujarati)</label>
+      <textarea id="mfUse" class="search-input" rows="3" maxlength="600" placeholder="What is this medicine used for?"></textarea>
       <label for="mfCat">Category</label>
       <select id="mfCat" class="pick"></select>
       <div id="mfPhotoWrap" class="hidden">
         <label for="mfPhoto">Photo</label>
-        <img id="mfPhotoView" class="mf-photo hidden" alt="પસંદ કરેલો ફોટો">
+        <img id="mfPhotoView" class="mf-photo hidden" alt="Selected photo">
         <div class="mf-photo-row">
           <button id="mfPhotoPick" type="button" class="btn-copy"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg> <span></span></button>
-          <button id="mfPhotoDrop" type="button" class="btn-copy danger hidden">Photo કાઢો</button>
+          <button id="mfPhotoDrop" type="button" class="btn-copy danger hidden">Remove Photo</button>
         </div>
         <input id="mfPhoto" type="file" accept="image/*" class="hidden">
       </div>
@@ -4339,6 +4350,7 @@
       });
 
       fieldWrap.appendChild(input);
+      input.insertAdjacentHTML('afterend', '<button type="button" class="btn-clear" aria-label="Clear search">✕</button>');
       fieldWrap.appendChild(dropdown);
       group.appendChild(badge);
       group.appendChild(fieldWrap);
@@ -4347,7 +4359,7 @@
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
         removeBtn.className = 'btn-remove-box';
-        removeBtn.textContent = '✕';
+        removeBtn.textContent = '−';
         removeBtn.title = 'Remove box';
         removeBtn.addEventListener('click', () => {
           group.remove();
@@ -4378,6 +4390,17 @@
       });
       return terms;
     }
+
+    // keep the keyboard open while the box is being cleared
+    document.addEventListener('mousedown', e => { if (e.target.closest('.btn-clear')) e.preventDefault(); });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('.btn-clear');
+      if (!b) return;
+      const inp = b.previousElementSibling;
+      inp.value = '';
+      inp.focus({ preventScroll: true });
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+    });
 
     function executeContentSearch(keep) {
       keep = keep === true;
@@ -4899,7 +4922,15 @@
           head.setAttribute('aria-expanded', String(open));
           if (open) openMeds.add(med.name); else openMeds.delete(med.name);
         };
-        head.addEventListener('click', () => setOpen(more.classList.contains('hidden')));
+        row.closeRow = () => setOpen(false);
+        head.addEventListener('click', () => {
+          const open = more.classList.contains('hidden');
+          const top = head.getBoundingClientRect().top;
+          if (open) medList.querySelectorAll('.med-row.open').forEach(r => r.closeRow());
+          setOpen(open);
+          const moved = head.getBoundingClientRect().top - top;
+          if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
+        });
 
         function fillMore() {
         const isStarred = bookmarkedMeds.has(med.name);
@@ -4920,14 +4951,14 @@
         if (med.custom || fullList) {
           const own = document.createElement('div');
           own.className = 'own-actions';
-          own.innerHTML = '<button type="button" class="btn-copy">ફેરફાર કરો</button><button type="button" class="btn-copy danger">કાઢી નાખો</button>';
+          own.innerHTML = '<button type="button" class="btn-copy">Edit</button><button type="button" class="btn-copy danger">Delete</button>';
           const [editBtn, delBtn] = own.children;
           editBtn.addEventListener('click', () => openMedForm(med.name));
           delBtn.addEventListener('click', () => {
             if (delBtn.dataset.sure) { deleteCustomMed(med.name); return; }
             delBtn.dataset.sure = '1';
-            delBtn.textContent = 'ખરેખર કાઢવી છે?';
-            setTimeout(() => { delete delBtn.dataset.sure; delBtn.textContent = 'કાઢી નાખો'; }, 4000);
+            delBtn.textContent = 'Confirm Delete';
+            setTimeout(() => { delete delBtn.dataset.sure; delBtn.textContent = 'Delete'; }, 4000);
           });
           more.appendChild(own);
         }
@@ -5417,12 +5448,12 @@
     const shared = { ready: false, changes: 0, busy: false, lastOk: 0, version: savedVersion };
     const sameMed = (a, b) => ['name', 'content', 'use', 'cat'].every(k => a[k] === b[k]);
     const SERVER_ERRORS = {
-      exists: 'આ નામની દવા લિસ્ટમાં પહેલેથી છે.',
-      changed: 'આ દવા હમણાં જ બીજા કોઈએ બદલી છે. ફરી ખોલીને જુઓ.',
-      busy: 'બીજા કોઈ Save કરી રહ્યા છે. થોડી સેકન્ડ પછી ફરી Save કરો.',
-      full: 'Common લિસ્ટમાં જગ્યા ભરાઈ ગઈ છે.',
-      photo: 'આ photo save ન થઈ શક્યો. બીજો photo પસંદ કરો.',
-      invalid: 'દવાની માહિતી અધૂરી છે.'
+      exists: 'A medicine with this name is already in the list.',
+      changed: 'Someone else just changed this medicine. Open it again to see the change.',
+      busy: 'Someone else is saving. Wait a few seconds, then save again.',
+      full: 'The common list is full.',
+      photo: 'This photo could not be saved. Choose another photo.',
+      invalid: 'Some medicine details are missing.'
     };
     function callServer(fn, arg) {
       return new Promise((yes, no) => {
@@ -5511,7 +5542,7 @@
       btn.type = 'button';
       btn.className = 'med-photo';
       btn.setAttribute('aria-label', 'Photo: ' + name);
-      btn.textContent = 'Photo આવી રહ્યો છે…';
+      btn.textContent = 'Loading photo…';
       box.insertBefore(btn, box.firstChild);
       let shown = '';
       const load = () => loadPhoto(name).then(data => {
@@ -5520,10 +5551,10 @@
         img.alt = name;
         img.src = data;
         btn.replaceChildren(img);
-      }).catch(() => { btn.textContent = 'Photo ન આવ્યો. ફરી ટેપ કરો.'; });
+      }).catch(() => { btn.textContent = 'Photo not loaded. Tap to retry'; });
       btn.addEventListener('click', () => {
         if (shown) { openPhoto(shown, name); return; }
-        btn.textContent = 'Photo આવી રહ્યો છે…';
+        btn.textContent = 'Loading photo…';
         load();
       });
       load();
@@ -5537,7 +5568,7 @@
       if (data) $id('mfPhotoView').src = data; else $id('mfPhotoView').removeAttribute('src');
     }
     function formPhotoButtons(has) {
-      $id('mfPhotoPick').querySelector('span').textContent = has ? 'Photo બદલો' : 'Photo ઉમેરો';
+      $id('mfPhotoPick').querySelector('span').textContent = has ? 'Change Photo' : 'Add Photo';
       $id('mfPhotoDrop').classList.toggle('hidden', !has);
     }
     function startFormPhoto(name) {
@@ -5563,7 +5594,7 @@
         const data = await shrinkPhoto(file);
         if (turn === formPhotoTurn) { formPhoto = data; showFormPhoto(data); formPhotoButtons(true); }
       } catch (err) {
-        if (turn === formPhotoTurn) formError('આ photo ખૂલતો નથી. બીજો photo પસંદ કરો.');
+        if (turn === formPhotoTurn) formError('This photo cannot be opened. Choose another photo.');
       }
       if (!saving) saveBtn.disabled = false;
     });
@@ -5579,7 +5610,7 @@
       if (!online) {
         return commitCustomMeds(change.list) ? '' : 'Save ન થયું. આ એપ Safari કે Chrome માં ખોલો અને Private mode બંધ રાખો.';
       }
-      if (!shared.ready) return 'Common લિસ્ટ હજી ખૂલી નથી. Internet તપાસો અને થોડી વારમાં ફરી પ્રયત્ન કરો.';
+      if (!shared.ready) return 'The common list has not loaded yet. Check your internet and try again shortly.';
       shared.changes++;
       try {
         const res = await callServer('saveMeds', { add: change.add, edit: change.edit, remove: change.remove, photo: change.photo });
@@ -5589,7 +5620,7 @@
       } catch (err) {
         shared.changes++;
         refreshShared();
-        return 'જવાબ મળ્યો નથી. Internet તપાસો, અને લિસ્ટમાં ફેરફાર દેખાય છે કે નહીં તે જોઈને જ ફરી કરો.';
+        return 'No reply received. Check your internet, and look at the list for your change before trying again.';
       }
     }
 
@@ -5690,14 +5721,14 @@
     $id('medForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = $id('mfName').value, content = $id('mfContent').value, use = $id('mfUse').value;
-      if (!medKey(name)) return formError('દવાનું નામ લખો.', 'mfName');
-      if (!content.trim()) return formError('Content લખો.', 'mfContent');
-      if (!use.trim()) return formError('ઉપયોગ લખો.', 'mfUse');
+      if (!medKey(name)) return formError('Enter the medicine name.', 'mfName');
+      if (!content.trim()) return formError('Enter the content.', 'mfContent');
+      if (!use.trim()) return formError('Enter the use.', 'mfUse');
       const med = cleanCustomMed({ name, content, use, cat: $id('mfCat').value });
-      if (!med) return formError('લખેલી વિગત બરાબર નથી. ફરી તપાસો.', 'mfName');
+      if (!med) return formError('Some details are not valid. Please check them.', 'mfName');
       const oldName = editingName;
       if (MEDICINES.some(m => m.name !== oldName && medKey(m.name) === medKey(med.name))) {
-        return formError('આ નામની દવા લિસ્ટમાં પહેલેથી છે.', 'mfName');
+        return formError('A medicine with this name is already in the list.', 'mfName');
       }
       const list = oldName ? customMeds.map(m => m.name === oldName ? med : m) : [...customMeds, med];
       if (saving) return;
@@ -5736,7 +5767,7 @@
         if (openMeds.delete(oldName)) openMeds.add(med.name);
         renderDirectory(true);
       }
-      showToast(oldName ? `${med.name} માં ફેરફાર સેવ થયો` : `${med.name} ઉમેરાઈ ગઈ`);
+      showToast(oldName ? `${med.name} updated` : `${med.name} added`);
       try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (err) {}
     });
 
@@ -5752,7 +5783,7 @@
         repeatBtn.disabled = true;
         revealBtn.disabled = true;
       }
-      showToast(`${name} કાઢી નાખી`);
+      showToast(`${name} deleted`);
     }
 
     if (online) startShared();
